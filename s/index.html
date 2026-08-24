@@ -22,8 +22,8 @@
 <meta name="twitter:image" content="https://chromaticeartraining.github.io/og-image.png" />
 
 <style>
-  :root { color-scheme: light dark; --fg: #16181d; --bg: #fff; --muted: #6b7280; --line: #e3e5ea; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e6e8ee; --bg: #101216; --muted: #9aa1ad; --line: #262a31; } }
+  :root { color-scheme: light dark; --fg: #16181d; --bg: #fff; --muted: #6b7280; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6e8ee; --bg: #101216; --muted: #9aa1ad; } }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; padding: 2.5rem 1.25rem 3rem;
@@ -32,7 +32,7 @@
     line-height: 1.6; color: var(--fg); background: var(--bg);
   }
   .card { width: 100%; max-width: 26rem; }
-  img.icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 1.25rem; }
+  img.icon { display: block; width: 88px; height: 88px; object-fit: contain; border-radius: 20px; margin: 0 auto 1.25rem; }
   h1 { font-size: 1.45rem; line-height: 1.3; margin: 0 0 .5rem; }
   p.lead { color: var(--muted); margin: 0 0 1.75rem; }
   a.cta {
@@ -40,24 +40,18 @@
     background: #1f6feb; color: #fff; text-decoration: none; font-weight: 600;
   }
   .hint { margin-top: 1.5rem; font-size: .85rem; color: var(--muted); }
-  .foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
-  .foot a { color: inherit; }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <img class="icon" src="../og-image.png" alt="" />
+  <img class="icon" src="../icon-512.png" alt="" />
   <h1 id="title">Someone shared an ear-training exercise with you</h1>
   <p class="lead" id="lead">Install Chromatic to open it — the link carries the exact exercise settings.</p>
 
   <a class="cta" id="cta" href="https://play.google.com/store/apps/details?id=com.chromaticeartraining.app">Get it on Google Play</a>
 
   <p class="hint" id="hint">Already have the app? Tap the link again from your messaging app and it will open directly.</p>
-
-  <p class="foot">
-    <a href="../">Chromatic — Ear Training for Musicians</a>
-  </p>
 </div>
 
 <script>
