@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A shared ear-training exercise — Chromatic</title>
+<meta name="description" content="Someone shared an ear-training exercise with you. Open it in Chromatic for Android." />
+
+<!-- Crawlers never receive the fragment, so every shared link previews with this
+     one generic card. A per-exercise card would need the payload in the path plus
+     server-side tag injection, which a static host cannot do — see
+     docs/link-previews.md in the app repo. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chromatic" />
+<meta property="og:title" content="A shared ear-training exercise" />
+<meta property="og:description" content="Someone shared an ear-training exercise with you. Open it in Chromatic." />
+<meta property="og:url" content="https://chromaticeartraining.github.io/s/" />
+<meta property="og:image" content="https://chromaticeartraining.github.io/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="A shared ear-training exercise" />
+<meta name="twitter:description" content="Someone shared an ear-training exercise with you. Open it in Chromatic." />
+<meta name="twitter:image" content="https://chromaticeartraining.github.io/og-image.png" />
+
+<style>
+  :root { color-scheme: light dark; --fg: #16181d; --bg: #fff; --muted: #6b7280; --line: #e3e5ea; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6e8ee; --bg: #101216; --muted: #9aa1ad; --line: #262a31; } }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 2.5rem 1.25rem 3rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6; color: var(--fg); background: var(--bg);
+  }
+  .card { width: 100%; max-width: 26rem; }
+  img.icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 1.25rem; }
+  h1 { font-size: 1.45rem; line-height: 1.3; margin: 0 0 .5rem; }
+  p.lead { color: var(--muted); margin: 0 0 1.75rem; }
+  a.cta {
+    display: block; padding: .85rem 1.25rem; border-radius: 12px;
+    background: #1f6feb; color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .hint { margin-top: 1.5rem; font-size: .85rem; color: var(--muted); }
+  .foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+  .foot a { color: inherit; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <img class="icon" src="../og-image.png" alt="" />
+  <h1 id="title">Someone shared an ear-training exercise with you</h1>
+  <p class="lead" id="lead">Install Chromatic to open it — the link carries the exact exercise settings.</p>
+
+  <a class="cta" id="cta" href="https://play.google.com/store/apps/details?id=com.chromaticeartraining.app">Get it on Google Play</a>
+
+  <p class="hint" id="hint">Already have the app? Tap the link again from your messaging app and it will open directly.</p>
+
+  <p class="foot">
+    <a href="../">Chromatic — Ear Training for Musicians</a>
+  </p>
+</div>
+
+<script>
+  // If the app is installed and its App Link is verified, Android opens it before
+  // this page ever loads. Reaching here means no app, an unverified install, or a
+  // desktop browser — so this is purely the fallback.
+  var S = {
+    es: {
+      title: 'Alguien ha compartido un ejercicio de entrenamiento auditivo contigo',
+      lead: 'Instala Chromatic para abrirlo — el enlace lleva la configuración exacta del ejercicio.',
+      cta: 'Descargar en Google Play',
+      hint: '¿Ya tienes la app? Vuelve a tocar el enlace desde tu app de mensajería y se abrirá directamente.',
+      missing: 'Este enlace no contiene ningún ejercicio, pero puedes probar la app igualmente.'
+    }
+  };
+  var lang = (navigator.language || 'en').slice(0, 2);
+  var t = S[lang];
+  if (t) {
+    document.documentElement.lang = lang;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('lead').textContent = t.lead;
+    document.getElementById('cta').textContent = t.cta;
+    document.getElementById('hint').textContent = t.hint;
+  }
+  // A bare /s/ with no payload is someone poking at the URL, not a real share.
+  if (window.location.hash.indexOf('s=') === -1) {
+    document.getElementById('title').textContent = 'Chromatic — Ear Training for Musicians';
+    document.getElementById('lead').textContent = t ? t.missing
+      : 'This link carries no exercise, but you can still try the app.';
+    document.getElementById('hint').textContent = '';
+  }
+</script>
+
+</body>
+</html>
