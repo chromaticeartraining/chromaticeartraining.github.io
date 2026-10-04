@@ -14,6 +14,7 @@ keyboard.
 | [`/`](https://chromaticeartraining.github.io/) | Landing page |
 | [`/s/`](https://chromaticeartraining.github.io/s/) | Opens shared exercise links. The app can share an exercise's exact configuration as a link; this page hands it to the app, or points you to the Play Store if you don't have it yet. |
 | `/.well-known/assetlinks.json` | [Digital Asset Links](https://developers.google.com/digital-asset-links) statement, so Android knows this site and the app belong together and can open shared links directly in the app. |
+| [`/app-ads.txt`](https://chromaticeartraining.github.io/app-ads.txt) | [app-ads.txt](https://iabtechlab.com/app-ads-txt/) declaration of the ad sellers authorised to sell the app's ad space. |
 
 ## Legal
 
